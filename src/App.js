@@ -1,46 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
-import { useState } from 'react';
+import React, { useState, useEffect } from "react";
 
 function App() {
-    const [task, setTask] = useState('');
-    const [todos, setTodos] = useState([]);
+  const [time, setTime] = useState(new Date());
 
-    const addTask = () => {
-        if (task.trim()) {
-            setTodos([...todos, task]);
-            setTask('');
-        }
-    };
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTime(new Date());
+    }, 1000);
 
-    const deleteTask = (index) => {
-        setTodos(todos.filter((_, i) => i !== index));
-    };
+    return () => clearInterval(timer);
+  }, []);
 
-    return (
-        <div className="container">
-            <h2>React To-Do-List</h2>
-            <div className="row">
-                <input
-                    className="input"
-                    type="text"
-                    placeholder="Enter a task"
-                    value={task}
-                    onChange={(e) => setTask(e.target.value)}
-                />
-                <button onClick={addTask}>Add Task</button>
-            </div>
-            <ul>
-                {todos.map((todo, index) => (
-                    <li key={index}>
-                        {todo}
-                        <button onClick={() => deleteTask(index)}>Delete</button>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    );
+  return (
+    <div style={{ textAlign: "center", marginTop: "100px", fontSize: "40px" }}>
+      <h1> Live Clock</h1>
+      <p>{time.toLocaleTimeString()}</p>
+      <button onClick={() => alert("Live Clock App")} class="h">About</button>
+       
+      
+    </div>
+  );
 }
 
 export default App;
-
